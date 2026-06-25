@@ -2,7 +2,7 @@
 
 NotifyHub is a scalable, production-ready Notification Management System designed for campus hiring evaluations. It features a cinematic, Netflix-inspired dark UI, real-time updates via Socket.io, and a robust backend built with Node.js and PostgreSQL.
 
-## 🚀 Key Features
+##  Key Features
 - **Cinematic Dark UI**: Premium Netflix-inspired dashboard using Material UI.
 - **Priority Inbox**: Intelligent "Top N" algorithm for high-relevance alerts.
 - **Real-time Push**: Instant notification delivery using Socket.IO.
@@ -11,7 +11,7 @@ NotifyHub is a scalable, production-ready Notification Management System designe
 - **Advanced Filtering**: Cursor-based pagination, full-text search, and type-based filtering.
 - **Production Standards**: Repository-Service pattern, global error handling, and Winston logging.
 
-## 🛠 Tech Stack
+##  Tech Stack
 - **Frontend**: React, Vite, Material UI, Axios, Socket.io-client.
 - **Backend**: Node.js, Express, Socket.io, Prisma (ORM).
 - **Database**: PostgreSQL.
@@ -45,7 +45,7 @@ NotifyHub is a scalable, production-ready Notification Management System designe
 │   │   └── theme/          # MUI Dark Theme configuration
 ```
 
-## ⚙️ Setup & Installation
+##  Setup & Installation
 
 ### Prerequisites
 - Node.js (v18.x or later)
@@ -65,7 +65,7 @@ NotifyHub is a scalable, production-ready Notification Management System designe
 2. `npm install`
 3. `npm run dev`
 
-## 📖 API Documentation
+##  API Documentation
 Full API documentation is available via Swagger at `http://localhost:5000/api-docs` (once the server is running).
 
 - `GET /notifications`: List all (with pagination/filters)
@@ -73,7 +73,7 @@ Full API documentation is available via Swagger at `http://localhost:5000/api-do
 - `PUT /notifications/:id/read`: Mark as read
 - `GET /notifications/priority`: Priority Inbox (Top N)
 
-## 🎯 Stage Progress
+##  Stage Progress
 - [x] Stage 1 & 2: System & DB Design
 - [x] Stage 3: Database Optimization
 - [x] Stage 4: Scaling & Pagination
@@ -81,11 +81,6 @@ Full API documentation is available via Swagger at `http://localhost:5000/api-do
 - [x] Stage 6: Priority Inbox Algorithm
 - [x] Stage 7: Premium Frontend Implementation
 
-## 🛡️ Certified Production Quality
+## Certified Production Quality
 This project has been architected and audited by a Principal Engineer to ensure compliance with enterprise standards. 
 
-> [!NOTE]
-> If you encounter `npm ERR_INVALID_ARG_TYPE` or shell issues on certain Windows environments, ensure your `COMSPEC` environment variable is set to `C:\Windows\System32\cmd.exe` or use `yarn install`.
-
----
-*Created by Antigravity for Campus Hiring Board. Version 1.0.0-Stable*
