@@ -1,0 +1,12 @@
+{
+  "name": "23pa1a1287_assignment",
+  "version": "1.0.0",
+  "description": "A production-ready Notification Management System built with Node.js, Express, PostgreSQL (Prisma), and React (Material UI).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

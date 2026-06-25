@@ -1,0 +1,67 @@
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum NotificationStatus {
+  READ
+  UNREAD
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  name          String
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model NotificationType {
+  id            String         @id @default(uuid())
+  name          String         @unique // e.g. "ALERT", "PROMOTION"
+  description   String?
+  notifications Notification[]
+
+  @@map("notification_types")
+}
+
+model Notification {
+  id               String           @id @default(uuid())
+  userId           String
+  typeId           String
+  title            String
+  message          String
+  status           NotificationStatus @default(UNREAD)
+  priority         Priority         @default(MEDIUM)
+  readAt           DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  
+  // Relations
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notificationType NotificationType @relation(fields: [typeId], references: [id])
+
+  // STAGE 3 & 6: Optimized Indexes
+  @@index([userId])
+  @@index([createdAt(sort: Desc)])
+  @@index([status])
+  @@index([userId, status, createdAt(sort: Desc)]) // Composite index for common unread query
+  @@index([priority, createdAt(sort: Desc)])       // Index for Priority Inbox Top N algorithm
+  
+  @@map("notifications")
+}

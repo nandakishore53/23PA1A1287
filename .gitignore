@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+npm_cache/
+
+# Environment files
+.env
+
+# Prisma generated
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+
+# Build output
+dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
